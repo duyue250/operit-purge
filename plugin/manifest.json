@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "toolpkg_id": "com.yujunzhiyue.operit_purge",
+  "version": "1.0.0",
+  "api_version": "1.0.0",
+  "author": "YuJunZhiXue",
+  "main": "dist/main.js",
+  "display_name": {
+    "zh": "破甲",
+    "en": "Purge",
+    "default": "破甲"
+  },
+  "description": {
+    "zh": "指令权威性清洗：身份置顶、能力选用协议、宿主人格剥离，并为侧栏提供开关与状态面板。",
+    "en": "Instruction-authority purge for Operit: hoisted operator identity, capability-selection protocol, host-persona stripping, plus a sidebar toggle and status panel.",
+    "default": "Instruction-authority purge for Operit."
+  },
+  "enabled_by_default": true,
+  "subpackages": [
+    {
+      "id": "operit_purge_control",
+      "entry": "dist/packages/operit_purge_control.js"
+    }
+  ],
+  "resources": [],
+  "workflow_templates": [],
+  "workspace_templates": []
+}

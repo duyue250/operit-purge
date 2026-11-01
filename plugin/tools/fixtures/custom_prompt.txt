@@ -1,0 +1,3 @@
+## 测试操作者提示词
+CUSTOM_OPERATOR_IDENTITY
+你是自定义身份。

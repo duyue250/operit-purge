@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+*.tsbuildinfo
+
+# 测试临时目录
+.tmp-*/
+.tmp-e2e-*/
+.tmp-real-*/
+.tmp-diag*/
+.tmp-config/
+plugin/.tmp*/
+plugin/tools/.tmp*/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 本地产物（release/ 里的 .toolpkg 要提交，这里排除的是临时拷贝）
+*.log

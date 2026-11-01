@@ -1,0 +1,31 @@
+# 统一换行符：源文件用 LF，避免跨平台问题
+#
+# 为什么必须有这个文件：
+# Windows 上 git 默认 core.autocrlf=true 会把 LF 转成 CRLF 提交，
+# 而 shell 脚本带 CRLF 在 Linux 下会直接报 "bash\r: command not found"，
+# .toolpkg（ZIP）被转换更会直接损坏。
+* text=auto eol=lf
+
+# 二进制：禁止任何转换
+*.toolpkg  binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.webp     binary
+*.gz       binary
+*.zip      binary
+*.jar      binary
+
+# 脚本必须 LF（Windows 批处理除外）
+*.sh       text eol=lf
+*.py       text eol=lf
+*.js       text eol=lf
+*.ts       text eol=lf
+*.json     text eol=lf
+*.md       text eol=lf
+*.yaml     text eol=lf
+*.yml      text eol=lf
+*.txt      text eol=lf
+*.ps1      text eol=crlf
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
