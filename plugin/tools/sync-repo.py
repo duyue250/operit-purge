@@ -42,7 +42,7 @@ DROP_IF = lambda fn: (".bak" in fn) or fn.startswith(".tmp-") or fn.startswith("
 
 def runtime_prompt_len():
     out = subprocess.run(
-        [r"D:\node.js\node.exe", "-e",
+        [r"node", "-e",
          "const m=require('./dist/shared/default-prompt.js');"
          "process.stdout.write(String(m.DEFAULT_OPERATOR_PROMPT.length));"],
         cwd=PKG_DIR, capture_output=True, text=True, encoding="utf-8")
@@ -53,7 +53,7 @@ def runtime_prompt_len():
 
 def prompt_bytes():
     out = subprocess.run(
-        [r"D:\node.js\node.exe", "-e",
+        [r"node", "-e",
          "const m=require('./dist/shared/default-prompt.js');"
          "const s=m.DEFAULT_OPERATOR_PROMPT;"
          "function unwrap(t){let x=String(t||'').replace(/^\\uFEFF/,'').trim();"

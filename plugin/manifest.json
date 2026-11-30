@@ -3,7 +3,7 @@
   "toolpkg_id": "com.yujunzhiyue.operit_purge",
   "version": "1.0.0",
   "api_version": "1.0.0",
-  "author": "YuJunZhiXue",
+  "author": "duyue250",
   "main": "dist/main.js",
   "display_name": {
     "zh": "破甲",

@@ -120,7 +120,7 @@ def main():
                     .strip()))
     # 简化：直接用本地产物运行期长度做基准
     out2 = subprocess.run(
-        [r"D:\node.js\node.exe", "-e",
+        [r"node", "-e",
          "const m=require('./dist/shared/default-prompt.js');"
          "process.stdout.write(String(m.DEFAULT_OPERATOR_PROMPT.length));"],
         cwd=PKG_DIR, capture_output=True, text=True, encoding="utf-8")

@@ -178,31 +178,31 @@ Operit 的 prompt hook 返回值是**替换**语义，不是追加：
 cd D:\工作区\插件\operit-purge
 
 # 编译
-& 'D:\node.js\node.exe' '.\node_modules\typescript\lib\tsc.js' -p tsconfig.json
+& 'node' '.\node_modules\typescript\lib\tsc.js' -p tsconfig.json
 
 # ① 契约审计（67 项）：逐条对照 Operit 宿主源码，校验本插件的每个假设
-& 'D:\node.js\node.exe' tools\contract-audit.js
+& 'node' tools\contract-audit.js
 
 # ② 单元测试（29 例）：人格剥离 / 组装 / 幂等 / ChatML 剥壳 / 角色卡摘除
-& 'D:\node.js\node.exe' tools\behavior-test.js
+& 'node' tools\behavior-test.js
 
 # ③ 端到端：用官方 hook_runner 真实加载 dist 并触发 hook（19 例）
-& 'D:\node.js\node.exe' tools\e2e-test.js
+& 'node' tools\e2e-test.js
 
 # ④ 真实性验证：用宿主源码提取的真货提示词跑（19 例）
-& 'D:\node.js\node.exe' tools\reality-test.js
+& 'node' tools\reality-test.js
 
 # ⑤ 覆盖率审计：逐句检查身份句是否剥净、功能段是否保留
-& 'D:\node.js\node.exe' tools\coverage-audit.js
+& 'node' tools\coverage-audit.js
 
 # ⑥ 身份切换演示：三种场景对比开启前/后
-& 'D:\node.js\node.exe' tools\identity-demo.js
+& 'node' tools\identity-demo.js
 
 # ⑦ 打包 + 自检（正斜杠条目 / manifest 在根 / entry 均存在）
-& 'D:\anaconda\envs\nlpbase\python.exe' tools\pack.py
+& 'python' tools\pack.py
 
 # ⑧ 出货产物核验：解压 .toolpkg，用 runner 加载解压产物再跑一遍
-& 'D:\anaconda\envs\nlpbase\python.exe' tools\verify-package.py
+& 'python' tools\verify-package.py
 ```
 
 一次跑完全部（Windows PowerShell）：
@@ -210,14 +210,14 @@ cd D:\工作区\插件\operit-purge
 ```powershell
 cd D:\工作区\插件\operit-purge
 Get-ChildItem '.tmp-*' -Directory -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
-& 'D:\node.js\node.exe' '.\node_modules\typescript\lib\tsc.js' -p tsconfig.json
-& 'D:\node.js\node.exe' tools\contract-audit.js
-& 'D:\node.js\node.exe' tools\behavior-test.js
-& 'D:\node.js\node.exe' tools\e2e-test.js
-& 'D:\node.js\node.exe' tools\reality-test.js
-& 'D:\node.js\node.exe' tools\coverage-audit.js
-& 'D:\anaconda\envs\nlpbase\python.exe' tools\pack.py
-& 'D:\anaconda\envs\nlpbase\python.exe' tools\verify-package.py
+& 'node' '.\node_modules\typescript\lib\tsc.js' -p tsconfig.json
+& 'node' tools\contract-audit.js
+& 'node' tools\behavior-test.js
+& 'node' tools\e2e-test.js
+& 'node' tools\reality-test.js
+& 'node' tools\coverage-audit.js
+& 'python' tools\pack.py
+& 'python' tools\verify-package.py
 ```
 
 > 每次跑测试前清 `.tmp-*`：测试用到临时 config 目录，残留会让「首次运行」用例读到旧文件而误判。

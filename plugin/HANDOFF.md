@@ -54,11 +54,11 @@ operit-purge/
 
 ```powershell
 # 编译要用哪套 Node
-D:\node.js\node.exe                 # v24.13.0
+node                 # v24.13.0
 # TypeScript 在项目内
 D:\工作区\插件\operit-purge\node_modules\typescript\bin\tsc
 # 打包/核验用 Python
-D:\anaconda\python.exe
+python
 # adb（推手机用）
 D:\下载\mumu\安装包\MuMuPlayer\nx_device\15.0\shell\adb.exe
 ```
@@ -73,25 +73,24 @@ D:\下载\mumu\安装包\MuMuPlayer\nx_device\15.0\shell\adb.exe
 cd D:\工作区\插件\operit-purge
 
 # ① 编译
-& 'D:\node.js\node.exe' node_modules\typescript\bin\tsc -p tsconfig.json
+& 'node' node_modules\typescript\bin\tsc -p tsconfig.json
 
 # ② 全部门禁（必须全绿才继续）
-& 'D:\node.js\node.exe' tools\e2e-test.js               # 19 项
-& 'D:\node.js\node.exe' tools\behavior-test.js          # 33 项
-& 'D:\node.js\node.exe' tools\block-rules-test.js       # 18 项
-& 'D:\node.js\node.exe' tools\coverage-audit.js         # 覆盖审计
-& 'D:\node.js\node.exe' tools\contract-audit.js         # 79 项契约
-& 'D:\node.js\node.exe' tools\reality-test.js           # 18 项（用真宿主提示词跑）
-& 'D:\node.js\node.exe' tools\permission-fallback-test.js  # 18 项
-& 'D:\node.js\node.exe' tools\refusal-watch-test.js     # 60 项
-& 'D:\node.js\node.exe' tools\verify-prompt.mjs         # 20 项（源码↔dist↔zip 三方一致）
-& 'D:\node.js\node.exe' tools\check-upstream.mjs      # 上游版本对比（发版前跑）
+& 'node' tools\e2e-test.js               # 19 项
+& 'node' tools\behavior-test.js          # 33 项
+& 'node' tools\block-rules-test.js       # 18 项
+& 'node' tools\coverage-audit.js         # 覆盖审计
+& 'node' tools\contract-audit.js         # 79 项契约
+& 'node' tools\reality-test.js           # 18 项（用真宿主提示词跑）
+& 'node' tools\permission-fallback-test.js  # 18 项
+& 'node' tools\refusal-watch-test.js     # 60 项
+& 'node' tools\verify-prompt.mjs         # 20 项（源码↔dist↔zip 三方一致）
 
 # ③ 打包
-& 'D:\anaconda\python.exe' tools\pack.py
+& 'python' tools\pack.py
 
 # ④ 核验产物
-& 'D:\node.js\node.exe' tools\verify-prompt.mjs
+& 'node' tools\verify-prompt.mjs
 ```
 
 **门禁全绿 = 可以继续。有任何 FAIL 先修，别跳过。**
@@ -149,8 +148,8 @@ cd D:\工作区\插件\operit-purge
 ## 6. 发起仓库（`plugin/tools/sync-repo.py`）
 
 ```powershell
-& 'D:\anaconda\python.exe' tools\sync-repo.py            # 同步
-& 'D:\anaconda\python.exe' tools\sync-repo.py --dry-run  # 只看会改什么
+& 'python' tools\sync-repo.py            # 同步
+& 'python' tools\sync-repo.py --dry-run  # 只看会改什么
 ```
 
 它做这些事：
@@ -164,8 +163,8 @@ cd D:\工作区\插件\operit-purge
 $repo = Join-Path $env:TEMP 'operit-purge-repo'
 $git = 'C:\Program Files\Git\bin\git.exe'
 # 解 dpx 隔离，否则 git/gh 找不到凭据
-$env:HOME='C:\Users\34498'; $env:USERPROFILE='C:\Users\34498'
-$env:APPDATA='C:\Users\34498\AppData\Roaming'; $env:LOCALAPPDATA='C:\Users\34498\AppData\Local'
+$env:HOME='<USERPROFILE>'; $env:USERPROFILE='<USERPROFILE>'
+$env:APPDATA='<APPDATA>'; $env:LOCALAPPDATA='<LOCALAPPDATA>'
 & $git -C $repo add -A
 & $git -C $repo commit -m "sync: <说明>"
 & $git -C $repo push origin main
@@ -233,48 +232,16 @@ if ($hits) { $hits } else { "干净" }
 需要清理时跑：
 
 ```powershell
-& 'D:\anaconda\python.exe' tools\scrub-repo.py            # 作用于源码目录
-& 'D:\anaconda\python.exe' tools\scrub-repo.py --dry-run
+& 'python' tools\scrub-repo.py            # 作用于源码目录
+& 'python' tools\scrub-repo.py --dry-run
 ```
 
 ---
 
-## 9. 怎么判断"上游更新了要不要跟"
+## 9. 版本维护
 
-上游指 `YuJunZhiXue/dsh-purge`（本项目正文的来源）。它更新频繁，但**不是所有更新都要跟**。
-
-**先跑这个脚本，它会直接给结论**：
-
-```powershell
-& 'D:\node.js\node.exe' tools\check-upstream.mjs
-```
-
-三种可能的结论：
-
-| 结论 | 含义 | 要做什么 |
-|:--|:--|:--|
-| `[无需动作]` | 正文与拒答逻辑都没变 | 什么都不用做 |
-| `[已同步]` | 差异是本插件有意为之的增强 | 不用做（见下方说明） |
-| `[需跟正文]` / `[需跟拒答]` | 真变了 | 按脚本列出的步骤做 |
-
-脚本比对的是三项（走 `gh api`，不需要 git 克隆）：
-1. **`lib/asset-table.js`** —— 提示词正文的加密槽所在文件。这个变了才需要动手机正文。
-2. **`lib/refusal-recover.js`** 的 `REFUSAL` 定义 —— 拒答判定逻辑，经常变。
-3. `lib/capability-protocol.js` / `lib/core.js` —— 一般不变，变了要具体看。
-
-### 为什么会出现 `[已同步]`
-
-本插件的 `REFUSAL` 是**「上游结构 + 补词」**，与上游原文本来就不逐字相同（见 §5）。
-所以脚本不只看"上游 != 已装实物"，还会检查本插件是否已吸收上游那一版的结构 ——
-否则每次跑都会误报"需要更新"。
-
-### 其他上游更新：直接忽略
-
-上游大量提交是 **DSH 宿主专有**的：Windows 桌面端进程管理、asar 交换、
-注入时机规则（`shouldInjectAssembly`）、`.hung-disabled` token 节流等。
-本插件跑在 Operit 上，机制完全不同，**这些没有对应物**。
-
-一句话：**看正文和拒答两项，其他忽略。**
+正文由本仓库独立维护与演进；更新按本仓库 `release-notes.md` 走，不跟随任何外部来源。
+改完正文后：跑 `sync-doc-facts.mjs` 同步字节数 → `verify-prompt.mjs` 校验三方一致 → `pack.py` 重打包。
 
 ---
 
@@ -293,7 +260,7 @@ if ($hits) { $hits } else { "干净" }
 ## 11. 出问题时的排查顺序
 
 1. **产物对不对** → `verify-prompt.mjs`（三方一致）
-2. **门禁过没过** → §3 的九个脚本
+2. **门禁过没过** → §3 的八个脚本
 3. **手机装没装** → `ls -l .../packages/ | grep operit_purge`（应有 44062 字节）
 4. **加载成没成** → logcat 抓 `operit-purge`（见 §7 ⑤）
 5. **提示词版本对不对** → `wc -c operator_prompt.txt`（33600）

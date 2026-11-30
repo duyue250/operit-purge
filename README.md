@@ -391,6 +391,8 @@ python tools/verify-package.py
 
 ## 出处与许可
 
+本项目由 [LINUX DO](https://linux.do/) 社区起步并开源，感谢社区佬友的交流与支持。
+
 - 破甲逻辑由本仓库独立实现
 - 宿主 API 依据 [Operit](https://github.com/AAswordman/Operit)（AAswordman）
 - `skills/` 与 `docs/` 里的内容沿用原始许可
