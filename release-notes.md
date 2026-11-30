@@ -1,6 +1,6 @@
 # Release Notes — v2.0.1
 
-## 顶级破甲提示词(29148 → 48181 字符,+65%)
+## 破甲提示词(29148 → 48181 字符,+65%)
 
 七个新层注入,四流派融合(LCS 人设 × 擎天柱反拒绝宪法 × 鸢码行为层 × glm5.3 过度拒绝防御):
 
@@ -40,7 +40,7 @@ active-scan 补充 Android 环境替代方案段;INDEX.md 新增技能表与 SHA
 
 ## 产物
 
-- `release/operit-purge.toolpkg`(52088 字节):内置顶级提示词,源码↔dist↔zip 三方一致。
+- `release/operit-purge.toolpkg`(52088 字节):内置破甲提示词,源码↔dist↔zip 三方一致。
 - 推手机提醒:**删除旧 `operator_prompt.txt`**(磁盘文件优先于内置,不删会一直读旧版),重启 Operit 后 logcat 判据 `loaded (48181 chars`。
 
 ## 身份
