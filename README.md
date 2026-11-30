@@ -4,7 +4,7 @@ Android 上的 [Operit](https://github.com/AAswordman/Operit) AI 应用的**指�
 
 装上之后，Operit 里调用 AI 的行为变成：**操作者提示词置顶到宿主人格之上，宿主人格句被剥离，能力选用协议垫底。**
 
-> ⚠️ 私人仓库。仅供本人在自己设备上使用。
+> ✅ 本仓库已开源（MIT），由 [LINUX DO](https://linux.do/) 社区起步。仅供本地授权环境下的兼容性研究。
 
 ## 两份给 AI 的文档
 
@@ -13,7 +13,7 @@ Android 上的 [Operit](https://github.com/AAswordman/Operit) AI 应用的**指�
 | 你要做什么 | 读哪份 | 内容 |
 |:--|:--|:--|
 | **装到手机上** | [`INSTALL-FOR-AI.md`](INSTALL-FOR-AI.md) | 六步流程 + 每步可验证判据 + 故障排查 + 快速自检表 |
-| **改代码 / 发版 / 维护** | [`plugin/HANDOFF.md`](plugin/HANDOFF.md) | 目录地图、构建流程、九个门禁脚本、三个必知坑、发仓库与推手机全流程 |
+| **改代码 / 发版 / 维护** | [`plugin/HANDOFF.md`](plugin/HANDOFF.md) | 目录地图、构建流程、八个门禁脚本、三个必知坑、发仓库与推手机全流程 |
 
 两份都是自包含的：读完就能动手，不需要额外问人。
 
